@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mood Lighting Widget</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.5s ease;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: black;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="moodBtn">Change Mood</button>
+
+  <script>
+    (function () {
+      // Yeh variable private hai (global nahi)
+      const colors = ["lightblue", "lightgreen", "lightcoral", ];
+      let index = 0;
+
+      const button = document.getElementById("moodBtn");
+
+      button.addEventListener("click", function () {
+        document.body.style.backgroundColor = colors[index];
+        index++;
+
+        if (index >= colors.length) {
+          index = 0; // Loop back
+        }
+      });
+
+    })(); // IIFE se scope lock ho gaya
+  </script>
+
+</body>
+</html>
